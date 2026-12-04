@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUAN Qingru — Data Science Portfolio</title>
+<style>
+  :root{
+    --pink:#e91e63; --pink-dark:#c2185b; --pink-light:#f8bbd0;
+    --pink-pale:#fce4ec; --pink-bg:#fff7fa; --ink:#4a3540;
+    --ink-soft:#8a6b7c; --white:#ffffff; --line:#f3d3e0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--pink-bg); color:var(--ink); line-height:1.7;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:10;background:rgba(255,247,250,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand svg{width:26px;height:26px}
+  .brand span{font-size:15px;letter-spacing:.04em}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{
+    text-decoration:none;color:var(--ink-soft);font-size:13px;
+    font-family:'Courier New',monospace;letter-spacing:.12em;text-transform:uppercase;
+  }
+  nav ul a:hover{color:var(--pink-dark)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 80px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-family:'Courier New',monospace;font-size:12px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--pink-dark);margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,56px);line-height:1.15;font-weight:600;
+    max-width:16ch;margin-bottom:22px;
+  }
+  .hero p.lede{max-width:56ch;color:var(--ink-soft);font-size:17px;margin-bottom:26px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:30px;
+    font-family:'Courier New',monospace;font-size:13px;color:var(--pink-dark);
+  }
+  .badge .dot{
+    width:9px;height:9px;border-radius:50%;background:var(--pink);
+    box-shadow:0 0 0 4px var(--pink-pale);
+  }
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 26px;border-radius:10px;font-size:14px;
+    text-decoration:none;font-family:'Courier New',monospace;letter-spacing:.04em;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--pink-dark);color:#fff;box-shadow:0 6px 18px rgba(194,24,91,.25)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--white)}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-label{
+    font-family:'Courier New',monospace;font-size:12px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--pink);margin-bottom:8px;
+  }
+  .sec-title{font-size:clamp(24px,4vw,34px);font-weight:600;margin-bottom:10px}
+  .sec-sub{color:var(--ink-soft);max-width:60ch;margin-bottom:44px}
+
+  /* ---------- project ---------- */
+  .project{
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:40px;margin-bottom:28px;box-shadow:0 10px 30px rgba(233,30,99,.06);
+  }
+  .project-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .project-index{font-family:'Courier New',monospace;font-size:12px;letter-spacing:.25em;color:var(--pink);text-transform:uppercase}
+  .status{
+    font-family:'Courier New',monospace;font-size:12px;padding:5px 14px;border-radius:999px;
+    background:var(--pink-pale);color:var(--pink-dark);border:1px solid var(--pink-light);
+  }
+  .project h3{font-size:26px;margin:10px 0 14px}
+  .team-note{
+    display:flex;gap:10px;align-items:flex-start;background:var(--pink-bg);
+    border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;
+    font-size:14px;color:var(--ink-soft);
+  }
+  .team-note strong{color:var(--pink-dark)}
+  .rq{
+    background:var(--pink-pale);border-left:3px solid var(--pink);border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:18px 0 8px;font-style:italic;color:var(--ink);
+  }
+  .rq strong{
+    display:block;font-style:normal;font-family:'Courier New',monospace;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--pink-dark);margin-bottom:4px;
+  }
+  .project h4{
+    font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--pink-dark);margin:26px 0 10px;
+  }
+  .project p{margin-bottom:10px;color:var(--ink)}
+  .project ul{margin:0 0 10px 22px}
+  .project li{margin-bottom:6px}
+  .stat-row{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}
+  .stat{
+    flex:1;min-width:150px;background:var(--pink-bg);border:1px solid var(--line);
+    border-radius:12px;padding:16px 18px;
+  }
+  .stat .num{font-size:30px;font-weight:700;color:var(--pink-dark);line-height:1.2}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft)}
+  .viz{margin:22px 0}
+  .viz img{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;display:block;
+  }
+  .viz figcaption{
+    font-size:12.5px;color:var(--ink-soft);margin-top:8px;
+    font-family:'Courier New',monospace;
+  }
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+  .tag{
+    font-family:'Courier New',monospace;font-size:12px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--pink-light);color:var(--pink-dark);background:var(--white);
+  }
+  .repo-link{
+    display:inline-block;margin-top:8px;color:var(--pink-dark);font-weight:600;
+    text-decoration:none;border-bottom:2px solid var(--pink-light);
+  }
+  .repo-link:hover{border-bottom-color:var(--pink-dark)}
+  .limitation{
+    border:1px dashed var(--pink-light);border-radius:12px;padding:16px 18px;
+    background:var(--pink-bg);font-size:14.5px;
+  }
+  /* secondary project card */
+  .project.secondary{padding:30px 34px}
+  .project.secondary h3{font-size:20px}
+
+  /* ---------- about / skills ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr}}
+  .skill-card{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;
+  }
+  .skill-card h5{
+    font-family:'Courier New',monospace;font-size:12px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--pink-dark);margin-bottom:6px;
+  }
+  .skill-card p{font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:720px){.steps{grid-template-columns:1fr}}
+  .step{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px;
+  }
+  .step .n{font-family:'Courier New',monospace;font-size:26px;color:var(--pink-light);font-weight:700}
+  .step h5{font-size:18px;margin:6px 0 8px}
+  .step p{font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- contact / footer ---------- */
+  .contact{text-align:center;border-bottom:none}
+  .contact .sec-sub{margin:0 auto 30px}
+  footer{
+    padding:28px 0;text-align:center;font-family:'Courier New',monospace;
+    font-size:12px;color:var(--ink-soft);
+  }
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round">
+        <path d="M3 20 L8 6 L13 15 L16 9 L21 20"/>
+      </svg>
+      <span>DUAN Qingru / Data Science</span>
+    </a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Spatial Analysis · Statistics · Reproducible Research</p>
+    <h1>I turn public data into spatial insight.</h1>
+    <p class="lede">
+      I'm Qingru, a data science student at the University of Macau. I build
+      reproducible spatial analyses that start from official data and a
+      well-posed research question — and end with evidence you can check,
+      every figure traceable to code.
+    </p>
+    <p class="badge"><span class="dot"></span> Open to data science opportunities</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">View selected work</a>
+      <a class="btn btn-ghost" href="https://github.com/DuanQingru">github.com/DuanQingru</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <p class="sec-label">Selected Project</p>
+    <h2 class="sec-title">Work measured by evidence, not impressions.</h2>
+    <p class="sec-sub">
+      Each project starts with a research question and ends with a reproducible
+      artifact: documented code, readable charts, and clearly stated limitations.
+    </p>
+
+    <!-- ================= featured project ================= -->
+    <article class="project">
+      <div class="project-head">
+        <span class="project-index">01 / Spatial Data Analysis · CISC7204 Final Project</span>
+        <span class="status">Status: Completed</span>
+      </div>
+      <h3>Does Macao's Public Facility Provision Match Its Ageing Population?</h3>
+
+      <div class="team-note">
+        <span>👥</span>
+        <span><strong>Team 01, Class M</strong> (6 members). My role:
+        <strong>R6 Developer</strong> — spatial processing code, data audit,
+        the six-figure visualization suite, and reproducibility workflow
+        (notebook §3, §5).</span>
+      </div>
+
+      <div class="rq">
+        <strong>Research Question</strong>
+        Across Macao's 23 statistical zones, how well does the spatial
+        distribution of public facilities (elderly services, pharmacies,
+        clinics, hospitals, health centres, parks) match the distribution of
+        residents aged 65 and over?
+      </div>
+
+      <h4>Approach</h4>
+      <p>
+        We combined the <strong>DSEC 2021 Population Census</strong> with six
+        official Macao Map POI layers and the IAM parks register —
+        <strong>1,146 facility points</strong> spatially joined to the 23
+        census zones. Our main measure is the <strong>"core four"</strong>
+        facility categories relevant to elderly residents: elderly services,
+        pharmacies, clinics, and Chinese pharmacies (health centres and
+        hospitals are analysed separately). For each zone we computed the
+        elderly share and facility
+        densities, then tested the association with Pearson/Spearman
+        correlations, sensitivity checks (co-location, leave-one-zone-out),
+        and a Moran's I spatial-clustering diagnostic. The full pipeline is
+        pure Python — no GIS software needed — and reproduces with a single
+        command.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat"><div class="num">23</div><div class="lbl">Macao statistical zones analysed</div></div>
+        <div class="stat"><div class="num">1,143</div><div class="lbl">Facility points mapped to zones</div></div>
+        <div class="stat"><div class="num">r = .411</div><div class="lbl">Elderly share × facility density (Pearson)</div></div>
+      </div>
+
+      <h4>Visualizations</h4>
+      <figure class="viz">
+        <img src="images/fig1_paired_maps.png"
+             alt="Paired maps of Macao: left choropleth shows share of residents aged 65+ by statistical zone, concentrated in the old peninsula districts; right KDE heatmap shows core-four facility density clustered in the peninsula central corridor.">
+        <figcaption>Fig. 1 — Need vs provision on one frame: elderly share (choropleth, 2021 census) and core-four facility density (KDE, points/km²).</figcaption>
+      </figure>
+      <figure class="viz">
+        <img src="images/fig2_matching_scatter.png"
+             alt="Scatter plot of elderly share versus core-four facility density across 23 zones with an OLS trend line and 95 percent band. Pearson r equals .411 and Spearman rho equals .456.">
+        <figcaption>Fig. 2 — Primary view: elderly share × facility density with 95% band and quadrant references (Pearson r = .411, p = .0514; Spearman ρ = .456, p = .0289).</figcaption>
+      </figure>
+      <figure class="viz">
+        <img src="images/fig3_rank_comparison.png"
+             alt="Rank comparison scatter showing that ranking zones by area density versus by per-capita supply reorders the zones, with rank concordance Spearman rho of .534.">
+        <figcaption>Fig. 3 — Two denominators, two rankings: area density vs per-capita supply reorder the zones (rank concordance ρ = .534, p = .0087).</figcaption>
+      </figure>
+
+      <h4>Findings</h4>
+      <ul>
+        <li>Ageing concentrates in the old peninsula districts (Sai Van &amp; Penha Hill <strong>18.4%</strong>, Holland Garden 17.1%), while Taipa's reclamation zones are far younger (Pac On &amp; Taipa Grande 2.4%) — and facilities cluster along the peninsula's central corridor.</li>
+        <li>Elderly share co-varies with facility <strong>area density</strong> (Pearson r = .411, 95% CI [−.001, .704], p = .0514; Spearman ρ = .456, p = .0289) — a moderate positive association that does not reach the conventional threshold on Pearson.</li>
+        <li>There is <strong>no clear linear association</strong> with demand-standardised supply per 1,000 residents 65+ (r = −.042, p = .8484): how you measure "supply" changes the answer.</li>
+        <li>Core-four density is significantly spatially clustered (<strong>Moran's I = .351</strong>, permutation p = .0057), so independence-based p-values need caution; sensitivities leave the primary estimate intact (leave-one-out r ∈ [.342, .469]).</li>
+      </ul>
+
+      <h4>Limitations</h4>
+      <div class="limitation">
+        Population data are a <strong>2021 census snapshot</strong> while
+        facility points were retrieved in October 2026 — a five-year temporal
+        mismatch. The parks register covers IAM parks only, and SSM licence
+        registers are not geocoded, so they could not be merged into the point
+        layer. Findings are exploratory observational associations, not causal
+        effects, and describe Macao's 23 zones only.
+      </div>
+
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">pandas</span>
+        <span class="tag">Shapely</span><span class="tag">SciPy</span>
+        <span class="tag">Matplotlib</span><span class="tag">Spatial join</span>
+        <span class="tag">Moran's I</span>
+      </div>
+      <a class="repo-link" href="https://github.com/DuanQingru/macao-ageing-facilities">
+        View repository — data, code, codebook &amp; full README ↗
+      </a>
+    </article>
+
+    <!-- ================= secondary project ================= -->
+    <article class="project secondary">
+      <div class="project-head">
+        <span class="project-index">02 / Regression Modelling</span>
+        <span class="status">Status: Completed</span>
+      </div>
+      <h3>King County House Price Prediction</h3>
+      <p>
+        How accurately can house sale prices in King County, WA (21,613 sales,
+        2014–2015) be predicted from property attributes? Starting from
+        <code>sqft_living</code> alone (R² = 0.49), I compared multiple linear,
+        polynomial, and Ridge regression models — a 2nd-order polynomial Ridge
+        model reached the best held-out test R² of <strong>0.70</strong>.
+        Limitation: a single 12-month window in one county, so results do not
+        generalise to other markets or later years.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">scikit-learn</span>
+        <span class="tag">Ridge regression</span><span class="tag">pandas</span>
+        <span class="tag">seaborn</span>
+      </div>
+      <a class="repo-link" href="https://github.com/DuanQingru/data-science-project">
+        View repository — code, data &amp; full README ↗
+      </a>
+    </article>
+
+    <!-- ================= coursework (bonus) ================= -->
+    <p class="sec-label" style="margin-top:44px">Coursework Repositories</p>
+    <h2 class="sec-title" style="font-size:24px">The pipeline behind the projects.</h2>
+    <p class="sec-sub">
+      Curated showcases of my CISC7204 assignment work — the labs and mini
+      projects that built the skills used in the featured analysis above.
+    </p>
+
+    <article class="project secondary">
+      <div class="project-head">
+        <span class="project-index">A01 / Data Analysis with Python</span>
+        <span class="status">Status: Completed</span>
+      </div>
+      <h3>From Raw CSV to Evaluated Model</h3>
+      <p>
+        Sixteen notebooks covering the full first pipeline: importing data,
+        wrangling, EDA, model development, and evaluation on used-car and
+        laptop pricing data — plus a medical-insurance practice project, a
+        King County house-price regression final project, and a Macao tourism
+        visualization proposal.
+      </p>
+      <div class="tags">
+        <span class="tag">pandas</span><span class="tag">EDA</span>
+        <span class="tag">scikit-learn</span><span class="tag">Regression</span>
+        <span class="tag">Cross-validation</span>
+      </div>
+      <a class="repo-link" href="https://github.com/DuanQingru/CISC7204-MC635497-Assign01">
+        View repository ↗
+      </a>
+    </article>
+
+    <article class="project secondary">
+      <div class="project-head">
+        <span class="project-index">A02 / Data Visualization with Python</span>
+        <span class="status">Status: Completed</span>
+      </div>
+      <h3>From Static Charts to Interactive Dashboards</h3>
+      <p>
+        Visualization labs spanning line/area/bar charts, histograms, word
+        clouds, and Folium choropleth maps — culminating in Plotly Dash
+        dashboards for wildfire and automobile-sales data. Includes the
+        revised Pair-07 proposal that grew into our team final project.
+      </p>
+      <div class="tags">
+        <span class="tag">Matplotlib</span><span class="tag">Folium</span>
+        <span class="tag">Plotly Dash</span><span class="tag">Word clouds</span>
+        <span class="tag">Choropleths</span>
+      </div>
+      <a class="repo-link" href="https://github.com/DuanQingru/CISC7204-MC635497-Assign02">
+        View repository ↗
+      </a>
+    </article>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="sec-label">About</p>
+    <h2 class="sec-title">Curious, careful, reproducible.</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          I'm DUAN Qingru (MC635497), a data science student in CISC7204 at the
+          University of Macau. I enjoy taking messy official data, asking a
+          sharp spatial question about it, and following the evidence to an
+          answer — even when the answer comes with caveats.
+        </p>
+        <p style="margin-top:14px">
+          In Team 01's final project I owned the developer track: spatial
+          processing code, data audit, the six-figure visualization suite, and
+          the reproducibility workflow. I care about analyses that other
+          people can check — clear questions, honest limitations, and code
+          that reproduces every number I claim.
+        </p>
+      </div>
+      <div>
+        <div class="skill-card">
+          <h5>Analysis</h5>
+          <p>Python, pandas, NumPy, SciPy · spatial joins · correlation &amp; sensitivity testing</p>
+        </div>
+        <div class="skill-card">
+          <h5>Visualization</h5>
+          <p>Matplotlib · choropleths, KDE maps, scatter diagnostics · Cairo's four qualities</p>
+        </div>
+        <div class="skill-card">
+          <h5>Workflow</h5>
+          <p>Git &amp; GitHub · Jupyter · reproducible pipelines · team collaboration</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="sec-label">How I Work</p>
+    <h2 class="sec-title">A question-first practice.</h2>
+    <p class="sec-sub">Every analysis follows the same three-step discipline.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h5>Frame</h5>
+        <p>State a concrete research question before touching the data, and check every dataset's source and permissions.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h5>Test</h5>
+        <p>Audit data quality, compute the statistics, and challenge patterns with sensitivity checks before believing them.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h5>Deliver</h5>
+        <p>Publish findings with their limitations, plus code and instructions so anyone can reproduce every number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="sec-label">Start a Conversation</p>
+    <h2 class="sec-title">Have a data question?</h2>
+    <p class="sec-sub">
+      I'm interested in spatial analysis, official statistics, and reproducible
+      research. Find my code on GitHub.
+    </p>
+    <div class="actions" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="https://github.com/DuanQingru">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/DuanQingru/macao-ageing-facilities">Featured project ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 DUAN Qingru · MC635497 · Built with semantic HTML &amp; CSS for CISC7204
+</footer>
+
+</body>
+</html>
